@@ -27,22 +27,29 @@
         img {
             display: block;
             margin: 0 auto;
+            height: 250px;
             }
         h1 {
               font-family: "Dynalight", cursive;
               font-weight: 400;
               font-style: normal;
+              font-size: 60px;
             }
         h2 {
             font-family: "Kedebideri", sans-serif;
             font-weight: 400;
             font-style: normal;
+            font-size: 20px;
+
             }
         button {
             background-color: #1B8A9C;
             color: #FFF;
             font-family: "Kedebideri", sans-serif;
-            font-size: 18px;
+            font-weight: 800;
+            font-size: 20px;
+            padding: 20px;
+            border: 0;
         }
     </style>
 </head>
@@ -50,13 +57,9 @@
     <img src="logo.svg">
     <h1>Simone Lara</h1>
     <h2>SAÚDE INTEGRADA</h2>
-
+    <br>
         <input id ="input" type="hidden" value="00020126440014BR.GOV.BCB.PIX0122simone.ltd78@gmail.com5204000053039865802BR5911Simone Lara6008Botucatu62160512RFIDChaveiro6304BFE5">
         <button id="copiar_chave">COPIAR CHAVE PIX</button>
-
-    
-
-
 
     <script>
         document.getElementById('copiar_chave').addEventListener('click', copiar_chave);
