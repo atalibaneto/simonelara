@@ -3,72 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simone Lara</title>
+    <meta name="robots" content="noindex, nofollow">
+    <title>Simone Lara - Saúde Integrada</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dynalight&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Dynalight&family=Kedebideri:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dynalight&family=Kedebideri:wght@400;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            margin: 0;
-            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
-            align-items: center;      /* centraliza horizontalmente */
-            justify-content: center;  /* centraliza verticalmente */
-            padding: 40px;
-            text-align: center; /* centraliza h1, h2 */
-            }
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 32px 20px;
+            text-align: center;
+            font-family: "Kedebideri", sans-serif;
+            background-color: #ffffff;
+            color: #1f2933;
+        }
+
         img {
             display: block;
-            margin: 0 auto;
-            height: 250px;
-            }
-        h1 {
-              font-family: "Dynalight", cursive;
-              font-weight: 400;
-              font-style: normal;
-              font-size: 60px;
-            }
-        h2 {
-            font-family: "Kedebideri", sans-serif;
-            font-weight: 400;
-            font-style: normal;
-            font-size: 20px;
+            max-width: 100%;
+            max-height: 220px;
+            height: auto;
+            margin-bottom: 8px;
+        }
 
-            }
+        h1 {
+            font-family: "Dynalight", cursive;
+            font-weight: 400;
+            font-size: clamp(44px, 12vw, 64px);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-weight: 400;
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
         button {
             background-color: #1B8A9C;
-            color: #FFF;
+            color: #ffffff;
             font-family: "Kedebideri", sans-serif;
             font-weight: 800;
-            font-size: 20px;
-            padding: 20px;
+            font-size: 18px;
+            padding: 18px 28px;
             border: 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button.copiado {
+            background-color: #1e7e34;
+        }
+
+        .instrucao {
+            font-size: 14px;
+            color: #52606d;
+            max-width: 300px;
+            line-height: 1.4;
+        }
+
+        .fallback {
+            display: none;
+            width: 100%;
+            max-width: 340px;
+            margin-top: 8px;
+        }
+
+        .fallback textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 12px;
+            border: 1px solid #cbd2d9;
+            border-radius: 8px;
+            resize: none;
+            color: #1f2933;
         }
     </style>
 </head>
 <body>
-    <img src="logo.svg">
+    <img src="logo.svg" alt="Logo Simone Lara Saúde Integrada">
     <h1>Simone Lara</h1>
     <h2>SAÚDE INTEGRADA</h2>
-    <br>
-        <input id ="input" type="hidden" value="00020126440014BR.GOV.BCB.PIX0122simone.ltd78@gmail.com5204000053039865802BR5911Simone Lara6008Botucatu62160512RFIDChaveiro6304BFE5">
-        <button id="copiar_chave">COPIAR CHAVE PIX</button>
+
+    <button type="button" id="copiar_chave">COPIAR PIX COPIA E COLA</button>
+    <p class="instrucao">Depois de copiar, abra o app do seu banco e escolha <strong>Pix Copia e Cola</strong>.</p>
+
+    <div class="fallback" id="area_fallback">
+        <textarea id="texto_fallback" rows="3" readonly aria-label="Código Pix Copia e Cola"></textarea>
+    </div>
 
     <script>
-        document.getElementById('copiar_chave').addEventListener('click', copiar_chave);
+        const CODIGO_PIX = '00020126440014BR.GOV.BCB.PIX0122simone.ltd78@gmail.com5204000053039865802BR5911Simone Lara6008Botucatu62160512RFIDChaveiro6304BFE5';
+        const TEXTO_PADRAO = 'COPIAR PIX COPIA E COLA';
 
-        async function copiar_chave() {
-            let texto = document.querySelector('#input').value;
-            await navigator.clipboard.writeText(texto);
+        const botao = document.getElementById('copiar_chave');
+        const areaFallback = document.getElementById('area_fallback');
+        const textoFallback = document.getElementById('texto_fallback');
+        let timerBotao = null;
+
+        botao.addEventListener('click', copiarPix);
+
+        async function copiarPix() {
+            try {
+                await navigator.clipboard.writeText(CODIGO_PIX);
+                mostrarConfirmacao();
+            } catch (erro) {
+                // Fallback para navegadores que bloqueiam a API de área de transferência
+                areaFallback.style.display = 'block';
+                textoFallback.value = CODIGO_PIX;
+                textoFallback.focus();
+                textoFallback.select();
+
+                try {
+                    const copiou = document.execCommand('copy');
+                    if (copiou) {
+                        areaFallback.style.display = 'none';
+                        mostrarConfirmacao();
+                    }
+                } catch (_) {
+                    // Mantém o campo visível e selecionado para cópia manual
+                }
+            }
+        }
+
+        function mostrarConfirmacao() {
+            botao.textContent = 'PIX COPIADO!';
+            botao.classList.add('copiado');
+
+            clearTimeout(timerBotao);
+            timerBotao = setTimeout(() => {
+                botao.textContent = TEXTO_PADRAO;
+                botao.classList.remove('copiado');
+            }, 3000);
         }
     </script>
-
 </body>
 </html>
